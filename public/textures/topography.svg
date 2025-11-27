@@ -1,0 +1,32 @@
+<svg width="400" height="400" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="tile" viewBox="0 0 200 200">
+      <path d="M0 20 C 40 -10, 160 -10, 200 20" stroke="#2141a4" stroke-width="3.2" fill="none" opacity="0.85"/>
+      <path d="M0 60 C 20 30, 180 30, 200 60" stroke="#182a63" stroke-width="2.2" fill="none" opacity="0.7"/>
+      <path d="M0 100 C 50 70, 150 70, 200 100" stroke="#2141a4" stroke-width="3.2" fill="none" opacity="0.85"/>
+      <path d="M0 140 C 30 110, 170 110, 200 140" stroke="#182a63" stroke-width="2.2" fill="none" opacity="0.7"/>
+      <path d="M0 180 C 60 150, 140 150, 200 180" stroke="#2141a4" stroke-width="3.2" fill="none" opacity="0.85"/>
+
+      <defs>
+        <linearGradient id="arrowGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#214bf8" />
+          <stop offset="100%" stop-color="#0b1d54" />
+        </linearGradient>
+      </defs>
+      <path d="M40 40 l18 12 -18 12z" fill="url(#arrowGrad)" opacity="0.95" />
+      <path d="M80 80 l18 12 -18 12z" fill="url(#arrowGrad)" opacity="0.85" />
+      <path d="M120 120 l18 12 -18 12z" fill="url(#arrowGrad)" opacity="0.8" />
+      <path d="M160 20 l18 12 -18 12z" fill="url(#arrowGrad)" opacity="0.9" />
+
+      <circle cx="50" cy="140" r="2.5" fill="#1f3b8f" opacity="0.7"/>
+      <circle cx="150" cy="60" r="2.5" fill="#1f3b8f" opacity="0.7"/>
+    </symbol>
+  </defs>
+
+  <rect width="400" height="400" fill="#03050f" />
+  <use href="#tile" x="0" y="0" width="200" height="200"/>
+  <use href="#tile" x="200" y="0" width="200" height="200"/>
+  <use href="#tile" x="0" y="200" width="200" height="200"/>
+  <use href="#tile" x="200" y="200" width="200" height="200"/>
+</svg>
+

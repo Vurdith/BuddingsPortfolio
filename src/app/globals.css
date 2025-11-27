@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  :root {
+    /* Deeper, richer background */
+    --background: hsl(260 60% 2%); 
+    --foreground: hsl(260 20% 90%);
+
+    /* More sophisticated, less neon Purple */
+    --primary: hsl(265 80% 55%);
+    --primary-foreground: hsl(0 0% 100%);
+
+    /* Deep Indigo for Secondary */
+    --secondary: hsl(250 40% 10%);
+    --accent: hsl(270 70% 45%);
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary selection:text-white relative;
+  }
+
+  /* Hide native cursor on desktop with fine pointer */
+  @media (hover: hover) and (pointer: fine) {
+    *,
+    *::before,
+    *::after {
+      cursor: none !important;
+    }
+  }
+
+  /* Show native cursor on touch devices */
+  @media (hover: none), (pointer: coarse) {
+    *,
+    *::before,
+    *::after {
+      cursor: auto !important;
+    }
+    
+    .custom-cursor-canvas,
+    .custom-cursor-element,
+    .cursor-wrapper {
+      display: none !important;
+    }
+  }
+
+  /* Reduced motion - disable animations */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+    
+    .cursor-wrapper {
+      display: none !important;
+    }
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-black/20 backdrop-blur-xl border border-white/5 shadow-2xl;
+  }
+  
+  
+  .glass-card {
+    /* Darker base for better contrast with text */
+    @apply bg-black/40 backdrop-blur-md border border-white/5 rounded-2xl transition-all duration-300;
+  }
+
+  /* Noise Texture Overlay - Darkened */
+  .noise-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 50;
+    opacity: 0.04;
+    mix-blend-mode: soft-light; /* Better blending for dark themes */
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  }
+  
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* ... animations ... */
+  @keyframes shine {
+    0% { left: -100%; }
+    20% { left: 100%; }
+    100% { left: 100%; }
+  }
+  .animate-shine {
+    animation: shine 3s infinite linear;
+  }
+  
+  @keyframes gradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  .animate-gradient {
+    animation: gradient 3s ease infinite;
+  }
+
+
+}
