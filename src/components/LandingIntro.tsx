@@ -33,7 +33,7 @@ export default function LandingIntro() {
   const overlayVariants = useMemo(
     () => ({
       hidden: { opacity: 1 },
-      exit: { opacity: 0, transition: { duration: 0.5, ease: 'easeOut' } },
+      exit: { opacity: 0, transition: { duration: 0.5, ease: 'easeOut' as const } },
     }),
     [],
   );

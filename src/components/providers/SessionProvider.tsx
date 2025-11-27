@@ -9,7 +9,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import type { Session, User } from '@supabase/supabase-js';
+import type { AuthChangeEvent, Session, User } from '@supabase/supabase-js';
 import type { ProfileRecord } from '@/lib/supabase/types';
 import { useSupabase } from './SupabaseProvider';
 
@@ -47,7 +47,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       const isOwner = OWNER_EMAIL ? normalizedEmail === OWNER_EMAIL : false;
       const desiredRole = isOwner ? 'admin' : 'client';
 
-      const { data, error } = await supabase.from('profiles').select('*').eq('id', currentUser.id).single();
+      const { data: rawData, error } = await supabase.from('profiles').select('*').eq('id', currentUser.id).single();
+      const data = rawData as ProfileRecord | null;
 
       if (error && error.code !== 'PGRST116') {
         console.error('Unable to sync profile', error);
@@ -72,11 +73,11 @@ export function SessionProvider({ children }: { children: ReactNode }) {
           return;
         }
 
-        setProfile(inserted);
+        setProfile(inserted as ProfileRecord);
         return;
       }
 
-      let nextProfile = data;
+      let nextProfile = data as ProfileRecord;
 
       // Sync role based on OWNER_EMAIL — promote or demote as needed
       if (data.role !== desiredRole) {
@@ -88,7 +89,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
           .single();
 
         if (!roleError && updated) {
-          nextProfile = updated;
+          nextProfile = updated as ProfileRecord;
         }
       }
 
@@ -102,7 +103,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
           .single();
 
         if (!avatarError && updated) {
-          nextProfile = updated;
+          nextProfile = updated as ProfileRecord;
         }
       }
 
@@ -154,7 +155,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
 
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange(async (_event, nextSession) => {
+    } = supabase.auth.onAuthStateChange(async (_event: AuthChangeEvent, nextSession: Session | null) => {
       if (cancelled) return;
       setSession(nextSession);
       setUser(nextSession?.user ?? null);

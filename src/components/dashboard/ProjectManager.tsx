@@ -48,7 +48,7 @@ export default function ProjectManager() {
       setTimeout(() => loadProjects(), 3000);
       return;
     }
-    setProjects(data ?? []);
+    setProjects((data as ProjectRecord[]) ?? []);
     setLoading(false);
   }, [supabase]);
 

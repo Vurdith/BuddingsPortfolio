@@ -32,6 +32,7 @@ export type Database = {
           updated_at?: string;
         };
         Update: Partial<Omit<Database['public']['Tables']['profiles']['Insert'], 'id'>>;
+        Relationships: [];
       };
       projects: {
         Row: {
@@ -71,6 +72,7 @@ export type Database = {
           updated_at?: string;
         };
         Update: Partial<Omit<Database['public']['Tables']['projects']['Insert'], 'owner_id'>>;
+        Relationships: [];
       };
       reviews: {
         Row: {
@@ -104,6 +106,7 @@ export type Database = {
           updated_at?: string;
         };
         Update: Partial<Omit<Database['public']['Tables']['reviews']['Insert'], 'user_id' | 'author_name'>>;
+        Relationships: [];
       };
     };
     Views: Record<string, never>;
@@ -112,6 +115,7 @@ export type Database = {
       review_status: ReviewStatus;
       profile_role: ProfileRole;
     };
+    CompositeTypes: Record<string, never>;
   };
 };
 

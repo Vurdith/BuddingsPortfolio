@@ -122,7 +122,7 @@ export default function Reviews() {
       );
       setUsingFallback(true);
     } else {
-      setReviews(data);
+      setReviews(data as ReviewRecord[]);
       setUsingFallback(false);
     }
 

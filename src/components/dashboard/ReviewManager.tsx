@@ -40,7 +40,7 @@ export default function ReviewManager() {
         }, delay);
       }
     } else {
-      setReviews(data ?? []);
+      setReviews((data as ReviewRecord[]) ?? []);
       retryAttempts.current = 0;
       if (retryTimeout.current) {
         clearTimeout(retryTimeout.current);

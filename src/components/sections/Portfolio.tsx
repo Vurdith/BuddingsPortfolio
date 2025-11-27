@@ -103,7 +103,7 @@ export default function Portfolio({ initialProjects = [] }: PortfolioProps) {
       );
       setUsingFallback(true);
     } else {
-      setProjects(data);
+      setProjects(data as ProjectRecord[]);
       setUsingFallback(false);
       retryAttempts.current = 0;
       if (retryTimeout.current) {

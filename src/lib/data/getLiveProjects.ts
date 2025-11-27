@@ -24,6 +24,6 @@ export async function getLiveProjects(limit = 12): Promise<ProjectRecord[]> {
     return [];
   }
 
-  return data ?? [];
+  return (data as ProjectRecord[]) ?? [];
 }
 
